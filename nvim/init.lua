@@ -388,12 +388,6 @@ require("lazy").setup({
       })
     end,
   },
-  -- {
-  --   "supermaven-inc/supermaven-nvim",
-  --   config = function()
-  --     require("supermaven-nvim").setup({})
-  --   end,
-  -- },
   'ap/vim-css-color',
   'LunarVim/bigfile.nvim',
   'RRethy/base16-nvim',
@@ -404,144 +398,6 @@ require("lazy").setup({
   'tamton-aquib/keys.nvim',
   'tyru/open-browser.vim',
   'nvim-lua/plenary.nvim',
-  -- {
-  --   'mfussenegger/nvim-dap',
-  --   dependencies = {
-  --     "nvim-neotest/nvim-nio",
-  --     'jay-babu/mason-nvim-dap.nvim',
-  --     'mfussenegger/nvim-dap-python',
-  --     "theHamsta/nvim-dap-virtual-text",
-  --   },
-  --   keys = {
-  --     {
-  --       mode = "n",
-  --       "<leader>df",
-  --       function()
-  --         require("dap-python").test_method()
-  --       end,
-  --     },
-  --   },
-  --   config = function()
-  --     local dap = require("dap")
-  --     local dap_python = require("dap-python")
-  --     -- local debug_path = vim.loop.os_homedir() .. '/.virtualenvs/debugpy/bin/python'
-
-
-  --     dap_python.test_runner = "pytest"
-  --     local function get_python_path()
-  --       local venv_path = os.getenv('VIRTUAL_ENV')
-  --       if venv_path then
-  --         return venv_path .. '/bin/python'
-  --       end
-
-  --       local cwd = "/Users/alekseiivanov/dev/github/AI-Document-Analyser"
-  --       local venv_python = cwd .. '/.venv/bin/python'
-  --       if vim.fn.executable(venv_python) == 1 then
-  --         return venv_python
-  --       end
-
-  --       return "/Users/alekseiivanov/dev/github/AI-Document-Analyser"  --- vim.fn.exepath('python3') or vim.fn.exepath('python') or debug_path
-  --     end
-
-  --     local python_path = get_python_path()
-
-  --     dap.adapters.python = {
-  --       type = 'executable',
-  --       command = "/Users/alekseiivanov/dev/github/AI-Document-Analyser/.venv/bin/python", --  debug_path,
-  --       args = { '-m', 'debugpy.adapter' },
-  --     }
-
-  --     dap.configurations.python = {
-  --       {
-  --         type = "python",
-  --         request = "launch",
-  --         name = "FastAPI",
-  --         module = "uvicorn",
-  --         args = { "app.main:app", "-h", "0.0.0.0", "-p", "8002" },
-  --         cwd = "/Users/alekseiivanov/dev/github/AI-Document-Analyser",
-  --         env = function()
-  --           local variables = {
-  --             PYTHONPATH = "/Users/alekseiivanov/dev/github/AI-Document-Analyser",
-  --           }
-  --           for k, v in pairs(vim.fn.environ()) do
-  --             table.insert(variables, string.format("%s=%s", k, v))
-  --           end
-  --           return variables
-  --         end,
-  --         subProcess = false,
-  --       },
-  --       {
-  --         type = 'python',
-  --         request = 'launch',
-  --         name = "Launch file",
-  --         program = "${file}",
-  --         pythonPath = function()
-  --           return python_path
-  --         end,
-  --       },
-  --     }
-
-  --     dap_python.test_runner = "pytest"
-
-  --     vim.fn.sign_define("DapBreakpoint", {
-  --       text = "",
-  --       texthl = "DiagnosticSignError",
-  --       linehl = "",
-  --       numhl = "",
-  --     })
-
-  --     vim.fn.sign_define("DapBreakpointRejected", {
-  --       text = "", -- or "❌"
-  --       texthl = "DiagnosticSignError",
-  --       linehl = "",
-  --       numhl = "",
-  --     })
-
-  --     vim.fn.sign_define("DapStopped", {
-  --       text = "", -- or "→"
-  --       texthl = "DiagnosticSignWarn",
-  --       linehl = "Visual",
-  --       numhl = "DiagnosticSignWarn",
-  --     })
-
-  --     require("nvim-dap-virtual-text").setup({
-  --       commented = true, -- Show virtual text alongside comment
-  --     })
-
-  --     local opts = { noremap = true, silent = true }
-
-  --     -- Toggle breakpoint
-  --     vim.keymap.set("n", "<leader>db", function()
-  --       dap.toggle_breakpoint()
-  --     end, opts)
-
-  --     -- Continue / Start
-  --     vim.keymap.set("n", "<leader>dc", function()
-  --       dap.continue()
-  --     end, opts)
-
-  --     -- Step Over
-  --     vim.keymap.set("n", "<leader>do", function()
-  --       dap.step_over()
-  --     end, opts)
-
-  --     -- Step Into
-  --     vim.keymap.set("n", "<leader>di", function()
-  --       dap.step_into()
-  --     end, opts)
-
-  --     -- Step Out
-  --     vim.keymap.set("n", "<leader>dO", function()
-  --       dap.step_out()
-  --     end, opts)
-			
-  --     -- Keymap to terminate debugging
-	  -- vim.keymap.set("n", "<leader>dq", function()
-	      -- require("dap").terminate()
-  --     end, opts)
-  --   end,
-  -- },
-
   {
     'nvim-treesitter/nvim-treesitter',
     dependencies = {
@@ -616,13 +472,10 @@ require("lazy").setup({
   'tpope/vim-dispatch',
   'tpope/vim-fugitive',
   'tpope/vim-surround',
-  'tpope/vim-repeat',
   'tpope/vim-commentary',
-  'vim-ruby/vim-ruby',
   'w0rp/ale',
   'neovim/nvim-lspconfig',
   'williamboman/mason-lspconfig.nvim',
-  -- 'mfussenegger/nvim-dap',
   'nvim-telescope/telescope.nvim',
   'aklt/plantuml-syntax',
   'hrsh7th/nvim-cmp',
@@ -633,12 +486,13 @@ require("lazy").setup({
   'hrsh7th/cmp-vsnip',
   'hrsh7th/vim-vsnip',
   "onsails/lspkind.nvim",
-  "jose-elias-alvarez/null-ls.nvim",
+  "nvimtools/none-ls.nvim",
 
   {
     "olimorris/codecompanion.nvim",
+    version = "^18",
     config = function(_, opts)
-      local workflows = dofile('/Users/alekseiivanov/dotfiles/nvim/lua/codecompanion_workflows.lua')
+      local workflows = (function() local ok, m = pcall(dofile, vim.fn.stdpath('config') .. '/lua/codecompanion_workflows.lua'); return ok and m or { workflows = {}, setup_keymaps = function() end } end)()
       
       -- Merge workflows into opts
       opts.workflows = workflows.workflows
@@ -691,7 +545,7 @@ require("lazy").setup({
     },
     opts = {
       log_level = 'DEBUG',
-      workflows = dofile('/Users/alekseiivanov/dotfiles/nvim/lua/codecompanion_workflows.lua').workflows,
+      workflows = (function() local ok, m = pcall(dofile, vim.fn.stdpath('config') .. '/lua/codecompanion_workflows.lua'); return ok and m or { workflows = {}, setup_keymaps = function() end } end)().workflows,
     },
     display = {
       diff = {
@@ -709,7 +563,6 @@ require("lazy").setup({
 })
 
 
--- require('nvim-highlight-colors').setup {}
 local cmp = require'cmp'
 cmp.setup({
   snippet = {
@@ -859,12 +712,11 @@ vim.opt.tabstop = 2
 vim.opt.shiftwidth = 2
 vim.opt.softtabstop = 2
 vim.opt.smarttab = true
-vim.opt.runtimepath = vim.o.runtimepath .. ',/usr/local/bin/fzf'
 vim.opt.scrolloff = 9
 vim.opt.errorbells = false
 vim.opt.visualbell = false
 vim.opt.virtualedit = 'onemore'
-vim.opt.cursorline = on
+vim.opt.cursorline = true
 vim.opt.wrap = false
 
 vim.opt.number = true
@@ -1084,35 +936,6 @@ require("codecompanion").setup({
     end,
   },
 })
--- require("dap").adapters.python = function(cb, config)
-  --if config.request == 'attach' then
-  --  ---@diagnostic disable-next-line: undefined-field
-  --  local port = (config.connect or config).port
-  --  ---@diagnostic disable-next-line: undefined-field
-  --  local host = (config.connect or config).host or '127.0.0.1'
-  --  cb({
-  --    type = 'server',
-  --    port = assert(port, '`connect.port` is required for a python `attach` configuration'),
-  --    host = host,
-  --    options = {
-  --      source_filetype = 'python',
-  --    },
-  --  })
-  --else
-    -- cb({
-    --   type = 'executable',
-    --   command = os.getenv("VIRTUAL_ENV") .. "/bin/python",
-    --   args = { '-m', 'debugpy.adapter' },
-    --   options = {
-    --     source_filetype = 'python',
-    --   },
-    -- })
-  -- end
--- end
--- require("dap-python").setup("uv")
---
-
--- filepath: ~/.config/nvim/lua/spec_goto.lua
 local api = vim.api
 
 local function goto_spec()
@@ -1145,8 +968,6 @@ end
 -- Keymap: <leader>gt
 vim.keymap.set("n", "<leader>gt", goto_spec, { desc = "Go to/create spec file for current buffer" })
 
--- filepath: ~/.config/nvim/lua/spec_goto.lua
--- ...existing code...
 
 local function goto_code()
   local buf_path = api.nvim_buf_get_name(0)
@@ -1176,8 +997,6 @@ end
 
 -- Keymap: <leader>gc
 vim.keymap.set("n", "<leader>gc", goto_code, { desc = "Go to/create implementation file from spec" })
--- ...existing code...
--- Add this to your init.lua or a separate config file
 
 -- Set up the keybinding to open current file in GitHub browser
 vim.keymap.set('n', '<leader>gh', function()
@@ -1190,7 +1009,6 @@ vim.keymap.set('n', '<leader>gh', function()
   -- Optional: show a message
   vim.notify(string.format('Opening %s at line %d in browser', file, line), vim.log.levels.INFO)
 end, { desc = 'Open file in GitHub browser at current line' })
--- vim.g.copilot_settings = { selectedCompletionModel = 'claude-haiku-4-5-20251001' }
 -- Open GitHub PR in web browser
 vim.keymap.set('n', '<leader>gpr', function()
   vim.fn.system('gh pr view --web')
@@ -1222,7 +1040,3 @@ vim.diagnostic.config({
   underline = true,
 })
 
--- local workflows = dofile('/Users/alekseiivanov/dotfiles/nvim/lua/codecompanion_workflows.lua')
--- workflows.setup()
--- require("codecompanion").add_workflows(workflows.workflows)
--- workflows.setup_keymaps()
